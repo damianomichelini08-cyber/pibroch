@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pibroch — It's Not A Pub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f2ece0; /* Beige carta */
+      --ink: #0d0d0d;   /* Nero inchiostro */
+      --ochre: #d97706;  /* Arancio Ocra */
+      --text-muted: #57534e;
+      --border-thick: 4px solid var(--ink);
+      --border-thin: 1px solid rgba(13, 13, 13, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body, html { 
+      background-color: var(--paper); 
+      color: var(--ink); 
+      font-family: 'Inter', sans-serif; 
+      overflow-x: hidden; 
+      scroll-behavior: smooth; 
+    }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3, .title-font { font-family: 'Oswald', sans-serif; text-transform: uppercase; color: var(--ink); }
+    .mono-font { font-family: 'Courier Prime', monospace; }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .text-ochre { color: var(--ochre); }
+
+    /* TEXTURE BACKGROUND (Effetto carta) */
+    .texture-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem;
+      background: var(--paper);
+      border-bottom: var(--border-thick);
+    }
+    @media (min-width: 768px) { nav { padding: 1.5rem 3rem; } }
+    .nav-logo { font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 700; color: var(--ink); line-height: 1; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; overflow-x: auto; align-items: center; }
+    .nav-links a { 
+      color: var(--ink); text-decoration: none; font-family: 'Courier Prime', monospace; 
+      font-size: 0.8rem; text-transform: uppercase; transition: color 0.3s; white-space: nowrap; font-weight: bold;
+    }
+    .nav-links a:hover { color: var(--ochre); }
+    .nav-ig-link { border: 2px solid var(--ink); padding: 0.3rem 0.8rem; border-radius: 4px; }
+    .nav-ig-link:hover { background: var(--ink); color: var(--paper) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 1.5rem 4rem;
+      position: relative;
+      background: linear-gradient(180deg, rgba(229, 221, 208, 0.2) 0%, rgba(242, 236, 224, 0.8) 100%), url('pib3.jpg');
+      background-size: cover;
+      background-position: top center; 
+      background-repeat: no-repeat;
+    }
+    .hero-badge {
+      display: inline-block; font-family: 'Courier Prime', monospace; font-size: 0.9rem;
+      background: var(--ink); color: var(--paper); padding: 0.4rem 1rem;
+      transform: rotate(-1deg); margin-bottom: 2rem; align-self: flex-start;
+      font-weight: bold;
+    }
+    .hero h1 {
+      font-size: clamp(4rem, 15vw, 12rem);
+      line-height: 0.85; margin-bottom: 1.5rem;
+      letter-spacing: -2px;
+    }
+    .hero-sub {
+      font-family: 'Courier Prime', monospace; font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--ochre); border-left: 6px solid var(--ochre); padding-left: 1.5rem;
+      margin-bottom: 3rem; max-width: 700px; line-height: 1.4; font-weight: bold;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Oswald', sans-serif; font-size: 1.2rem; letter-spacing: 1px;
+      padding: 1rem 2rem; cursor: pointer; text-decoration: none; text-transform: uppercase;
+      transition: all 0.2s; border: 3px solid var(--ink);
+    }
+    .btn-solid { background: var(--ink); color: var(--paper); box-shadow: 6px 6px 0 var(--ochre); }
+    .btn-solid:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--ochre); }
+    
+    /* SECTION HEADERS */
+    .section-header {
+      border-top: var(--border-thick); border-bottom: var(--border-thick);
+      padding: 1.5rem 0; margin-bottom: 3rem;
+    }
+    .section-title { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; color: var(--ink); }
+
+    /* MANIFESTO */
+    .manifesto { padding: 5rem 0; background: var(--paper); }
+    .manifesto-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; }
+    @media (min-width: 992px) { .manifesto-grid { grid-template-columns: 1fr 1.3fr; } }
+    .manifesto-text p { font-size: 1.2rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--ink); font-family: 'Courier Prime', monospace; }
+    
+    .manifesto-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; }
+    .manifesto-img-wrapper { border: 3px solid var(--ink); overflow: hidden; background: #000; aspect-ratio: 4/5; box-shadow: 8px 8px 0 rgba(0,0,0,0.05); }
+    .manifesto-img-wrapper img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.1); }
+
+    /* MENU - LA GAZZETTA */
+    .menu-section { padding: 6rem 0; background: var(--ink); color: var(--paper); }
+    .menu-section .section-title { color: var(--paper); }
+    .menu-section .section-header { border-color: var(--paper); }
+
+    .gazzetta-wrapper { background: var(--paper); color: var(--ink); padding: 2rem; border: 2px solid var(--ink); }
+    @media (min-width: 768px) { .gazzetta-wrapper { padding: 4rem; } }
+    .gazzetta-header { text-align: center; border-bottom: 4px solid var(--ink); padding-bottom: 2rem; margin-bottom: 2rem; }
+    .gazzetta-title { font-family: 'Oswald', sans-serif; font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -1px; line-height: 1; }
+    
+    .menu-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 3rem; }
+    .menu-btn {
+      background: transparent; border: 2px solid var(--ink); color: var(--ink);
+      font-family: 'Oswald', sans-serif; font-size: 1.1rem; text-transform: uppercase;
+      padding: 0.4rem 1.2rem; cursor: pointer; transition: all 0.2s;
+    }
+    .menu-btn.active, .menu-btn:hover { background: var(--ink); color: var(--paper); }
+
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .menu-grid { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+    .menu-item { border-bottom: 1px dashed var(--ink); padding-bottom: 1rem; }
+    .menu-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+    .menu-item-name { font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700; }
+    .menu-item-price { font-family: 'Courier Prime', monospace; font-size: 1.2rem; font-weight: bold; color: var(--ochre); }
+    .menu-item-desc { font-size: 0.95rem; line-height: 1.4; color: #444; }
+
+    /* REVIEWS */
+    .reviews-section { padding: 6rem 0; background: var(--paper); border-top: var(--border-thick); }
+    .reviews-grid { display: flex; gap: 2rem; overflow-x: auto; padding: 2rem 0; }
+    .review-card {
+      min-width: 300px; background: #fff; color: var(--ink);
+      padding: 2rem; border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink); transform: rotate(-1deg);
+    }
+    .review-stars { color: var(--ochre); font-size: 1.2rem; margin-bottom: 1rem; }
+    .review-text { font-family: 'Courier Prime', monospace; font-size: 1rem; line-height: 1.5; margin-bottom: 1.5rem; }
+    .review-author { font-family: 'Oswald', sans-serif; font-weight: bold; text-transform: uppercase; font-size: 1.1rem; }
+
+    /* INFO & FOOTER */
+    .info-section { padding: 6rem 0; border-top: var(--border-thick); background: #eeeae0; }
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+    @media (min-width: 768px) { .info-grid { grid-template-columns: repeat(3, 1fr); } }
+    .info-block h3 { font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--ink); border-bottom: 3px solid var(--ochre); display: inline-block; padding-bottom: 2px; }
+    .info-list { list-style: none; font-family: 'Courier Prime', monospace; font-size: 1rem; line-height: 2; font-weight: bold; }
+    .info-list span { color: var(--ochre); float: right; }
+
+    footer { background: var(--ink); padding: 4rem 0; text-align: center; color: var(--paper); }
+    .footer-logo { font-family: 'Oswald', sans-serif; font-size: 3.5rem; line-height: 1; }
+    .footer-copy { font-family: 'Courier Prime', monospace; font-size: 0.85rem; margin-top: 1rem; opacity: 0.7; }
+
+    /* FLOATING IG BUTTON */
+    .fab-ig {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 65px; height: 65px;
+      background: var(--ochre); color: white;
+      border-radius: 8px; 
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 4px 4px 0 var(--ink);
+      border: 3px solid var(--ink);
+      z-index: 999; text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .fab-ig:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .fab-ig svg { width: 35px; height: 35px; }
+  </style>
+</head>
+<body>
+
+<div class="texture-bg"></div>
+
+<nav>
+  <div class="nav-logo">PIBROCH</div>
+  <ul class="nav-links">
+    <li><a href="#about">Il Pub</a></li>
+    <li><a href="#menu">Gazzetta</a></li>
+    <li><a href="#info">Dove</a></li>
+    <li>
+      <a href="https://www.instagram.com/pibroch_itsnotapub" target="_blank" class="nav-ig-link">Instagram ↗</a>
+    </li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">OFFICIAL NEWSHEET</div>
+    <h1>PIBROCH<br><span class="text-ochre">IT'S NOT A PUB.</span></h1>
+    <p class="hero-sub">Not Occasional Drinkers.<br>Birre artigianali, selezioni ruvide e l'atmosfera autentica nel cuore di Frascati.</p>
+    <a href="#menu" class="btn btn-solid">Leggi la Gazzetta ↓</a>
+  </div>
+</section>
+
+<section id="about" class="manifesto">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Editoriale: Il Manifesto</h2>
+    </div>
+    <div class="manifesto-grid">
+      <div class="manifesto-text">
+        <p>Siamo nati con un'idea fissa: creare un rifugio per chi non si accontenta. Niente compromessi, niente pinte annacquate.</p>
+        <p>Il Pibroch è un'attitudine. <span class="text-ochre">Archiviata l'estate, inizia il gioco duro.</span></p>
+        <p>Selezioniamo i migliori birrifici indipendenti, misceliamo grandi classici e versiamo distillati con una storia da raccontare. Mettiti comodo, prendi un mazzo di carte.</p>
+      </div>
+      
+      <div class="manifesto-gallery">
+        <div class="manifesto-img-wrapper">
+          <img src="pib2.jpg" alt="Pibroch Merch">
+        </div>
+        <div class="manifesto-img-wrapper">
+          <img src="pib1.jpg" alt="Pibroch Food">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">La Gazzetta del Drink</h2>
+    </div>
+    <div class="gazzetta-wrapper">
+      <div class="gazzetta-header">
+        <div class="mono-font" style="font-size:0.8rem; margin-bottom:1rem; border-bottom:2px solid #000; padding-bottom:0.5rem; display:flex; justify-content:space-between; font-weight:bold;">
+          <span>QUOTIDIANO INDIPENDENTE</span>
+          <span>FRASCATI, RM</span>
+        </div>
+        <h2 class="gazzetta-title">LISTINO INVERNALE</h2>
+      </div>
+      
+      <div class="menu-nav">
+        <button class="menu-btn active" onclick="switchGazzetta('birre', this)">Birre Craft</button>
+        <button class="menu-btn" onclick="switchGazzetta('cocktail', this)">Miscelati</button>
+        <button class="menu-btn" onclick="switchGazzetta('distillati', this)">Spiriti</button>
+        <button class="menu-btn" onclick="switchGazzetta('aperitivo', this)">Food</button>
+      </div>
+
+      <!-- La griglia dove si caricano i prodotti da Excel -->
+      <div class="menu-grid" id="gazzetta-grid"></div>
+
+      <!-- NUOVA OPZIONE: Rimando estetico a Leggimenu -->
+      <div style="text-align: center; margin-top: 4rem; border-top: 4px double var(--ink); padding-top: 2.5rem;">
+        <p class="mono-font" style="font-size: 1rem; margin-bottom: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">
+          Nota della redazione: preferisci la versione digitale?
+        </p>
+        <a href="https://www.leggimenu.it/menu/7ppkbdqn82" target="_blank" class="btn btn-solid" style="font-size: 1.1rem; padding: 0.8rem 1.8rem;">
+          SFOGLIA SU LEGGIMENU ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Vox Populi</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Frequento il Pibroch dalla sua nascita e credo sia il pub più bello del mondo."</p>
+        <div class="review-author">Luca T.</div>
+      </div>
+      <div class="review-card" style="transform: rotate(1deg);">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Bell'atmosfera, buoni prodotti, molto frequentato! Ottima impressione."</p>
+        <div class="review-author">Alessia B.</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Il posto perfetto per un aperitivo dopo una lunga giornata. Staff fantastico."</p>
+        <div class="review-author">Claudia S.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info" class="info-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Coordinate & Orari</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-block">
+        <h3>LOCATION</h3>
+        <ul class="info-list">
+          <li>Via Matone, 5</li>
+          <li>00044 Frascati (RM)</li>
+          <li style="margin-top:1rem;"><a href="https://www.google.com/maps/search/?api=1&query=Pibroch+Frascati+Via+Matone+5" target="_blank" class="text-ochre" style="text-decoration:none;">APRI MAPPA ↗</a></li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>CONTATTI</h3>
+        <ul class="info-list">
+          <li>Tel: <span style="float:none; color:var(--ink);">328 761 3960</span></li>
+          <li>Instagram: <span style="float:none; color:var(--ochre);">@pibroch_itsnotapub</span></li>
+          <li style="margin-top:1rem; font-size: 0.8rem; opacity:0.8;">Consumazione sul posto<br>Servizio al tavolo</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>ORARI</h3>
+        <ul class="info-list">
+          <li>LUN-GIO <span>17:30 – 01:00</span></li>
+          <li>VEN <span>17:30 – 02:00</span></li>
+          <li>SAB <span>17:00 – 02:00</span></li>
+          <li>DOM <span>17:30 – 01:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">PIBROCH</div>
+    <div class="footer-copy">© 2026 PIBROCH · NOT A PUB · FRASCATI, RM</div>
+  </div>
+</footer>
+
+<a href="https://www.instagram.com/pibroch_itsnotapub" target="_blank" class="fab-ig">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+  </svg>
+</a>
+
+<!-- Libreria CSV -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+<script>
+const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRXWIWMXc3KAkN4V9LqafpSNsKnJODPPp5ffI-xwWf73nNJFfxVQsUKvZ6aM7483rtGquKvHAIYwTAp/pub?output=csv";
+
+let gazzettaData = {
+  birre: [],
+  cocktail: [],
+  distillati: [],
+  aperitivo: []
+};
+
+function switchGazzetta(category, el) {
+  document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+  if (el) el.classList.add('active');
+  
+  const grid = document.getElementById('gazzetta-grid');
+  grid.style.opacity = 0;
+  
+  setTimeout(() => {
+    if (!gazzettaData[category] || gazzettaData[category].length === 0) {
+      grid.innerHTML = '<p style="text-align:center; width:100%; font-family:monospace;">Nessun elemento in questa categoria (controlla il foglio Excel).</p>';
+    } else {
+      grid.innerHTML = gazzettaData[category].map(item => `
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name">${item.name}</div>
+            <div class="menu-item-price">${item.price}</div>
+          </div>
+          <div class="menu-item-desc">${item.desc}</div>
+        </div>
+      `).join('');
+    }
+    grid.style.opacity = 1;
+  }, 200);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  Papa.parse(GOOGLE_SHEET_CSV_URL, {
+    download: true,
+    header: false, 
+    skipEmptyLines: true,
+    complete: function(results) {
+      const rows = results.data;
+      
+      for (let i = 1; i < rows.length; i++) {
+        let riga = rows[i];
+        
+        if (riga.length >= 2) {
+          let categoriaRaw = riga[0] ? riga[0].trim().toLowerCase() : "";
+          let nome = riga[1] ? riga[1].trim() : "";
+          let prezzo = riga[2] ? riga[2].trim() : "";
+          let descrizione = riga[3] ? riga[3].trim() : "";
+          
+          let targetCategory = "";
+          
+          if (categoriaRaw.includes("birr")) {
+            targetCategory = "birre";
+          } else if (categoriaRaw.includes("cocktail") || categoriaRaw.includes("miscelat")) {
+            targetCategory = "cocktail";
+          } else if (categoriaRaw.includes("distillat") || categoriaRaw.includes("spirit")) {
+            targetCategory = "distillati";
+          } else if (categoriaRaw.includes("aperitivo") || categoriaRaw.includes("food") || categoriaRaw.includes("cibo")) {
+            targetCategory = "aperitivo";
+          }
+          
+          if (targetCategory !== "") {
+            gazzettaData[targetCategory].push({ name: nome, price: prezzo, desc: descrizione });
+          }
+        }
+      }
+      
+      const primoBottone = document.querySelector('.menu-btn');
+      switchGazzetta('birre', primoBottone);
+    },
+    error: function(err) {
+      console.error("Errore di caricamento CSV:", err);
+      document.getElementById('gazzetta-grid').innerHTML = '<p style="text-align:center; width:100%;">Errore di connessione con Google Sheets.</p>';
+    }
+  });
+});
+</script>
+</body>
+</html>
